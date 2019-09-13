@@ -1,7 +1,7 @@
 
 Name:    compat-exiv2-026
 Version: 0.26
-Release: 1%{?dist}
+Release: 1%{?dist}.0.1
 Summary: Compatibility package with the exiv2 library in version 0.26
 
 License: GPLv2+
@@ -14,6 +14,9 @@ Patch6:  0006-1296-Fix-submitted.patch
 Patch10: exiv2-CVE-2017-17723.patch
 Patch11: exiv2-CVE-2017-17725.patch
 Patch12: exiv2-CVE-2017-5772.patch
+
+##FastTrack
+Patch10001: exiv2-fix-1305.patch
 
 BuildRequires: expat-devel
 BuildRequires: gettext
@@ -82,6 +85,9 @@ chmod 755 %{buildroot}%{_libdir}/libexiv2.so.*
 
 
 %changelog
+* Fri Sep 13 2019 Pablo Greco <pgreco@centosproject.org> - 0.26-1.0.1
+ - Fix https://bugs.centos.org/view.php?id=14882 http://dev.exiv2.org/issues/1305
+
 * Tue Jan 29 2019 Jan Grulich <jgrulich@redhat.com> - 0.26-1
 - Spec file based on exiv2 package to provide old libraries before API change
   Resolves: bz#1668355
