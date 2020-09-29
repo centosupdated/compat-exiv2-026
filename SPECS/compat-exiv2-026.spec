@@ -1,7 +1,7 @@
 
 Name:    compat-exiv2-026
 Version: 0.26
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Compatibility package with the exiv2 library in version 0.26
 
 License: GPLv2+
@@ -10,6 +10,7 @@ Source0: http://www.exiv2.org/builds/exiv2-%{version}-trunk.tar.gz
 
 ## upstream patches
 Patch6:  0006-1296-Fix-submitted.patch
+Patch7:  exiv2-crash-in-pentax-camera-files.patch
 
 Patch10: exiv2-CVE-2017-17723.patch
 Patch11: exiv2-CVE-2017-17725.patch
@@ -82,6 +83,10 @@ chmod 755 %{buildroot}%{_libdir}/libexiv2.so.*
 
 
 %changelog
+* Tue Feb 18 2020 Jan Grulich <jgrulich@redhat.com> - 0.26-2
+- Fix crash in Pentax camera files
+  Resolves: bz#1747857
+
 * Tue Jan 29 2019 Jan Grulich <jgrulich@redhat.com> - 0.26-1
 - Spec file based on exiv2 package to provide old libraries before API change
   Resolves: bz#1668355
