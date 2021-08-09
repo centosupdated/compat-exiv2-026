@@ -1,6 +1,6 @@
 Name:    compat-exiv2-026
 Version: 0.26
-Release: 3%{?dist}
+Release: 5%{?dist}
 Summary: Compatibility package with the exiv2 library in version 0.26
 
 License: GPLv2+
@@ -32,6 +32,8 @@ Patch24: exiv2-CVE-2018-5772.patch
 Patch25: exiv2-CVE-2018-8976.patch
 Patch26: exiv2-CVE-2018-8977.patch
 Patch27: exiv2-CVE-2018-16336.patch
+Patch28: exiv2-CVE-2021-31291.patch
+Patch29: exiv2-CVE-2021-31292.patch
 
 ## upstreamable patches
 
@@ -96,6 +98,13 @@ rm -rf mv %{buildroot}%{_libdir}/libexiv2.so
 
 
 %changelog
+* Thu Aug 05 2021 Jan Grulich <jgrulich@redhat.com> - 0.26-11
+- Fix heap-based buffer overflow vulnerability in jp2image.cpp that may lead to DoS
+  Resolves: bz#1990398
+
+- Integer overflow in CrwMap:encode0x1810 leading to heap-based buffer overflow and DoS
+  Resolves: bz#1990399
+
 * Thu Nov 21 2019 Jan Grulich <jgrulich@redhat.com> - 0.26-3
 - Remove pre-built msvc binaries
   Resolves: bz#1757349
