@@ -1,7 +1,7 @@
 
 Name:    compat-exiv2-026
 Version: 0.26
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Compatibility package with the exiv2 library in version 0.26
 
 License: GPLv2+
@@ -15,6 +15,7 @@ Patch7:  exiv2-crash-in-pentax-camera-files.patch
 Patch10: exiv2-CVE-2017-17723.patch
 Patch11: exiv2-CVE-2017-17725.patch
 Patch12: exiv2-CVE-2017-5772.patch
+Patch13: exiv2-CVE-2021-31291.patch
 
 BuildRequires: expat-devel
 BuildRequires: gettext
@@ -83,6 +84,10 @@ chmod 755 %{buildroot}%{_libdir}/libexiv2.so.*
 
 
 %changelog
+* Thu Aug 11 2021 Jan Grulich <jgrulich@redhat.com> - 0.26-3
+- Fix heap-based buffer overflow vulnerability in jp2image.cpp
+  Resolves: bz#1990394
+
 * Tue Feb 18 2020 Jan Grulich <jgrulich@redhat.com> - 0.26-2
 - Fix crash in Pentax camera files
   Resolves: bz#1747857
