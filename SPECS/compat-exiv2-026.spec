@@ -1,6 +1,6 @@
 Name:    compat-exiv2-026
 Version: 0.26
-Release: 5%{?dist}
+Release: 6%{?dist}
 Summary: Compatibility package with the exiv2 library in version 0.26
 
 License: GPLv2+
@@ -34,6 +34,8 @@ Patch26: exiv2-CVE-2018-8977.patch
 Patch27: exiv2-CVE-2018-16336.patch
 Patch28: exiv2-CVE-2021-31291.patch
 Patch29: exiv2-CVE-2021-31292.patch
+Patch30: exiv2-CVE-2021-37618.patch
+Patch31: exiv2-CVE-2021-37619.patch
 
 ## upstreamable patches
 
@@ -98,7 +100,14 @@ rm -rf mv %{buildroot}%{_libdir}/libexiv2.so
 
 
 %changelog
-* Thu Aug 05 2021 Jan Grulich <jgrulich@redhat.com> - 0.26-11
+* Wed Aug 18 2021 Jan Grulich <jgrulich@redhat.com> - 0.26-6
+- Fix out-of-bounds read in Exiv2::Jp2Image::printStructure
+  Resolves: bz#1993283
+
+- Fix out-of-bounds read in Exiv2::Jp2Image::encodeJp2Header
+  Resolves: bz#1993246
+
+* Thu Aug 05 2021 Jan Grulich <jgrulich@redhat.com> - 0.26-4
 - Fix heap-based buffer overflow vulnerability in jp2image.cpp that may lead to DoS
   Resolves: bz#1990398
 
