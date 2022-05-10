@@ -1,6 +1,6 @@
 Name:    compat-exiv2-026
 Version: 0.26
-Release: 6%{?dist}
+Release: 7%{?dist}
 Summary: Compatibility package with the exiv2 library in version 0.26
 
 License: GPLv2+
@@ -36,6 +36,7 @@ Patch28: exiv2-CVE-2021-31291.patch
 Patch29: exiv2-CVE-2021-31292.patch
 Patch30: exiv2-CVE-2021-37618.patch
 Patch31: exiv2-CVE-2021-37619.patch
+Patch32: exiv2-CVE-2020-18898.patch
 
 ## upstreamable patches
 
@@ -100,6 +101,10 @@ rm -rf mv %{buildroot}%{_libdir}/libexiv2.so
 
 
 %changelog
+* Wed Oct 13 2021 Jan Grulich <jgrulich@redhat.com> - 0.26-7
+- Fix stack exhaustion issue in the printIFDStructure function
+  Resolves: bz#2003669
+
 * Wed Aug 18 2021 Jan Grulich <jgrulich@redhat.com> - 0.26-6
 - Fix out-of-bounds read in Exiv2::Jp2Image::printStructure
   Resolves: bz#1993283
